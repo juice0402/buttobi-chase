@@ -72,6 +72,8 @@ function finishRun(show){
   if (opened) later(() => sndDo(R => R.jingle('unlock')), 1900);
   else if (gain.some(g => g.k === 'star' || g.k === 'gold')) later(() => sndDo(R => R.jingle('stars')), 1700);
   clearTimeout(resSongT); resSongT = setTimeout(() => { if (state === 'result' || state === 'garage') playSong('garage'); }, opened ? 3800 : 2400);
+  // レビューのお願い（ios-kobo#70）：3回以上遊んで、自己ベスト（hiScore）を出した結果の画面が落ち着いてから（演出・ジングルのあと）
+  if (hiNew && sum > 0 && save.plays >= 3) later(askReview, opened ? 2600 : 2200);
 }
 /* the steering hint: a swiping finger for the first seconds of the first few runs */
 let hintLeft = 0, steered = false;

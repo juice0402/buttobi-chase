@@ -99,6 +99,7 @@ $('go').addEventListener('click', () => {
 $('openSet').addEventListener('click', () => { if (garageFresh()) return; snd('tap'); syncSw(); $('wipe').hidden = false; $('wipeAsk').hidden = true; openOv('setOv'); });
 /* Game Center (iOS app only・ios-kobo の GameBridge): the best one-run score goes to the ranking, the trophy in the garage opens it.
    The trophy shows only once the player is signed in (window.APP_GAMECENTER === true, announced by the 'app-gamecenter' event) */
+function askReview(){ if (shotOn) return; try { if (typeof window.APP_REVIEW === 'function') window.APP_REVIEW(); } catch(e){} }   // Apple の正式な評価の画面（アプリが同じ版で1回だけに絞る。Web では何もしない）
 function gcScore(){ if (shotOn) return; try { if (window.APP_GAMECENTER === true && window.APP_SCORE && save.hiScore > 0) window.APP_SCORE(save.hiScore); } catch(e){} }
 /* achievements (11/26・the list, names and badges are docs/kobo/gamecenter.json — the ids here must match it; dev/tests/gc_check.py checks).
    Each one is read off the save, so old saves count too. writeSave sends the new ones; opening the game and signing in send them all again */
