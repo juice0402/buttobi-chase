@@ -4580,6 +4580,8 @@ function finishRun(show){
   if (opened) later(() => sndDo(R => R.jingle('unlock')), 1900);
   else if (gain.some(g => g.k === 'star' || g.k === 'gold')) later(() => sndDo(R => R.jingle('stars')), 1700);
   clearTimeout(resSongT); resSongT = setTimeout(() => { if (state === 'result' || state === 'garage') playSong('garage'); }, opened ? 3800 : 2400);
+  // レビューのお願い（ios-kobo#70）：3回以上遊んで、自己ベスト（hiScore）を出した結果の画面が落ち着いてから（演出・ジングルのあと）
+  if (hiNew && sum > 0 && save.plays >= 3) later(askReview, opened ? 2600 : 2200);
 }
 /* the steering hint: a swiping finger for the first seconds of the first few runs */
 let hintLeft = 0, steered = false;
@@ -4798,6 +4800,7 @@ $('go').addEventListener('click', () => {
 $('openSet').addEventListener('click', () => { if (garageFresh()) return; snd('tap'); syncSw(); $('wipe').hidden = false; $('wipeAsk').hidden = true; openOv('setOv'); });
 /* Game Center (iOS app only・ios-kobo の GameBridge): the best one-run score goes to the ranking, the trophy in the garage opens it.
    The trophy shows only once the player is signed in (window.APP_GAMECENTER === true, announced by the 'app-gamecenter' event) */
+function askReview(){ if (shotOn) return; try { if (typeof window.APP_REVIEW === 'function') window.APP_REVIEW(); } catch(e){} }   // Apple の正式な評価の画面（アプリが同じ版で1回だけに絞る。Web では何もしない）
 function gcScore(){ if (shotOn) return; try { if (window.APP_GAMECENTER === true && window.APP_SCORE && save.hiScore > 0) window.APP_SCORE(save.hiScore); } catch(e){} }
 /* achievements (11/26・the list, names and badges are docs/kobo/gamecenter.json — the ids here must match it; dev/tests/gc_check.py checks).
    Each one is read off the save, so old saves count too. writeSave sends the new ones; opening the game and signing in send them all again */
